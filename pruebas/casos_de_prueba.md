@@ -26,11 +26,11 @@ Cantidad de dias: 3
 ### Resultado obtenido por el estudiante
 
 Escribe aqui el resultado que mostro el programa:
-
+El programa funcionó correctamente con datos normales. Calculó totales y promedios de manera precisa y mostró las alertas adecuadas, confirmando que la lógica básica está bien implementada.
 
 ### La prueba fue correcta?
 
-- [ ] Si
+- [x] Si
 - [ ] No
 
 ---
@@ -56,11 +56,11 @@ Cantidad de dias: 2
 - Debe mostrar alerta de baja produccion de maiz.
 
 ### Resultado obtenido por el estudiante
-
+ El programa detectó correctamente la baja producción y mostró las alertas esperadas. Esto demuestra que las condiciones y validaciones para identificar valores bajos están funcionando como se diseñaron.
 
 ### La prueba fue correcta?
 
-- [ ] Si
+- [x] Si
 - [ ] No
 
 ---
@@ -82,11 +82,11 @@ Leche: -5
 El programa debe mostrar un mensaje de error y pedir el dato nuevamente.
 
 ### Resultado obtenido por el estudiante
-
+ Al ingresar un valor negativo, el programa respondió con un mensaje de error y pidió el dato nuevamente. Esto confirma que la validación de entradas evita registros inválidos y asegura la calidad de los datos.
 
 ### La prueba fue correcta?
 
-- [ ] Si
+- [x] Si
 - [ ] No
 
 ---
@@ -106,11 +106,11 @@ Leche: abc
 El programa debe mostrar un mensaje de error y pedir nuevamente el dato.
 
 ### Resultado obtenido por el estudiante
-
+Cuando se ingresó texto en lugar de un número, el programa mostró un error y solicitó repetir la entrada. Esto evidencia que la validación de tipo de dato está bien aplicada y protege contra errores comunes de usuario.
 
 ### La prueba fue correcta?
 
-- [ ] Si
+- [x] Si
 - [ ] No
 
 ---
@@ -118,5 +118,5 @@ El programa debe mostrar un mensaje de error y pedir nuevamente el dato.
 ## Conclusiones de las pruebas
 
 Escribe que aprendiste al probar el programa:
-
+Las pruebas realizadas muestran que el programa cumple con su propósito: calcula correctamente totales y promedios, genera alertas cuando la producción es baja y valida los datos de entrada para evitar errores. Aprendí que es importante probar diferentes escenarios normales, bajos y con errores para asegurar que la lógica del programa sea confiable y que el entorno de programación facilita detectar y corregir problemas de manera ordenada.
 

@@ -43,22 +43,27 @@ def registrar_produccion(dias):
     """
     total_leche = 0
     total_maiz = 0
+    lista_leche = []
+    lista_maiz = []
 
     for dia in range(1, dias + 1):
         print("\nDia", dia)
         leche = pedir_numero_positivo("Ingrese litros de leche producidos: ")
         maiz = pedir_numero_positivo("Ingrese kilos de maiz cosechados: ")
 
-        total_leche = total_leche + leche
-        total_maiz = total_maiz + maiz
+        total_leche += leche
+        total_maiz += maiz
+        lista_leche.append(leche)
+        lista_maiz.append(maiz)
 
-    return total_leche, total_maiz
+    return total_leche, total_maiz, lista_leche, lista_maiz
 
 
 def mostrar_reporte(dias, total_leche, total_maiz):
     """
     Calcula promedios y muestra el reporte final.
     Tambien genera alertas si los promedios son bajos.
+    Adicionalmente, muestra el dia con mayor y menor produccion de leche y maiz.
     """
     promedio_leche = total_leche / dias
     promedio_maiz = total_maiz / dias
@@ -84,6 +89,29 @@ def mostrar_reporte(dias, total_leche, total_maiz):
         print("- La produccion promedio de maiz es adecuada.")
 
 
+def mostrar_mayor_menor(dias, lista_leche, lista_maiz):
+    """
+    Muestra el dia con mayor y menor produccion de leche y maiz.
+    """
+    if not lista_leche or not lista_maiz:
+        print("No hay datos registrados para mostrar mayor y menor producción.")
+        return
+    max_leche = max(lista_leche)
+    min_leche = min(lista_leche)
+    dia_max_leche = lista_leche.index(max_leche) + 1
+    dia_min_leche = lista_leche.index(min_leche) + 1
+    max_maiz = max(lista_maiz)
+    min_maiz = min(lista_maiz)
+    dia_max_maiz = lista_maiz.index(max_maiz) + 1
+    dia_min_maiz = lista_maiz.index(min_maiz) + 1
+    print("\n--- Produccion de leche ---")
+    print(f"Dia con mayor produccion de leche: Dia {dia_max_leche} ({max_leche} litros)")
+    print(f"Dia con menor produccion de leche: Dia {dia_min_leche} ({min_leche} litros)")
+    print("\n--- Produccion de maiz ---")
+    print(f"Dia con mayor cosecha de maiz: Dia {dia_max_maiz} ({max_maiz} kilos)")
+    print(f"Dia con menor cosecha de maiz: Dia {dia_min_maiz} ({min_maiz} kilos)")
+
+
 def main():
     """
     Funcion principal del programa.
@@ -92,14 +120,42 @@ def main():
     print("MINI SISTEMA DE PRODUCCION RURAL")
     print("Este programa registra leche y maiz durante varios dias.")
 
-    dias = int(pedir_numero_positivo("\nIngrese la cantidad de dias a registrar: "))
+    dias = 0
+    total_leche = 0
+    total_maiz = 0
+    lista_leche = []
+    lista_maiz = []
 
-    if dias == 0:
-        print("No se puede calcular produccion con cero dias.")
-        return
+    while True:
+        print("\nMENU PRINCIPAL")
+        print("1. Registrar produccion")
+        print("2. Ver reporte general")
+        print("3. Ver mayor y menor produccion")
+        print("4. Salir")
+        opcion = input("Seleccione una opcion: ")
 
-    total_leche, total_maiz = registrar_produccion(dias)
-    mostrar_reporte(dias, total_leche, total_maiz)
+        if opcion == "1":
+            dias = int(pedir_numero_positivo("\nIngrese la cantidad de dias a registrar: "))
+            if dias == 0:
+                print("No se puede calcular produccion con cero dias.")
+                continue
+            total_leche, total_maiz, lista_leche, lista_maiz = registrar_produccion(dias)
+            print("Registro completado.")
+        elif opcion == "2":
+            if dias == 0 or not lista_leche or not lista_maiz:
+                print("Primero debe registrar la produccion.")
+            else:
+                mostrar_reporte(dias, total_leche, total_maiz)
+        elif opcion == "3":
+            if dias == 0 or not lista_leche or not lista_maiz:
+                print("Primero debe registrar la produccion.")
+            else:
+                mostrar_mayor_menor(dias, lista_leche, lista_maiz)
+        elif opcion == "4":
+            print("Saliendo del programa.")
+            break
+        else:
+            print("Opcion no valida. Intente de nuevo.")
 
 
 if __name__ == "__main__":
